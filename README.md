@@ -1,6 +1,6 @@
 # Victor Tserovski — Software Portfolio
 
-**Real workflows. Thoughtfully built software.**
+**A few things I’ve built**
 
 I’m Victor, a Senior Data Operations Analyst at NielsenIQ. I build desktop apps, browser extensions and websites with AI coding agents, taking responsibility for the requirements, product decisions and testing.
 
@@ -26,7 +26,7 @@ Plain HTML and CSS with system fonts, no build step and no libraries. One small 
   - `portrait.webp` (800 px) and `portrait-small.webp` (400 px): the colour portrait.
   - `<project>.webp` (1280 px) and `<project>-640.webp`: video preview images.
   - Videos: `gifts` and `sima` have a WebM (smaller, used by most browsers) plus an MP4 fallback for older iPhones. `nova.mp4` is MP4 only, since that came out smaller. `discount.webm` is the original recording of an earlier extension version. WebM files keep their seek index at the start of the file (`ffmpeg -c copy -cues_to_front 1`) so skipping works straight away.
-  - `social-preview-2026-10.png` (1200 × 630): the image LinkedIn and other sites show for a shared link. If you replace it, give it a new file name, update the `og:image` and `twitter:image` tags, and refresh the preview with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+  - `social-preview-2026-12.png` (1200 × 630): the image LinkedIn and other sites show for a shared link. If you replace it, give it a new file name, update the `og:image` and `twitter:image` tags, and refresh the preview with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 - Project READMEs and raw recordings in `assets/` stay local (see `.gitignore`).
 - Preview locally with `python .claude/serve.py 8000`, then open `http://localhost:8000/`. (Python’s built-in `python -m http.server` can’t skip within videos because it ignores range requests; GitHub Pages handles them, so the live site is fine.)
 - GitHub Pages publishes the `main` branch from the repository root. `.nojekyll` keeps it a plain static site.
