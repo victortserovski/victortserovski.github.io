@@ -15,7 +15,7 @@ I’m Victor, a Senior Data Operations Analyst at NielsenIQ. I build desktop app
 
 ## Recognition
 
-- **2nd place, NielsenIQ vibe-coding hackathon:** a solo prototype of an AI pricing agent for sellers. The challenge called for exploring what-if pricing scenarios and preparing quotes outside the CRM. My work involved reverse-engineering Excel workbooks containing about 40 sheets and more than 500,000 formulas, using approximately $7 in AI tokens.
+- **2nd place, NIQ Hackfest 2026:** a solo prototype of an AI pricing agent for sellers. The challenge called for exploring what-if pricing scenarios and preparing quotes outside the CRM. My work involved reverse-engineering Excel workbooks containing about 40 sheets and more than 500,000 formulas, using approximately $7 in AI tokens. [Silver Award certificate (PDF)](assets/Victor_Tserovski_Hackfest_2026_Silver_Award.pdf)
 
 ## Site maintenance
 

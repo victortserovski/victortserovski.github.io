@@ -326,6 +326,9 @@ section[id], article[id] { scroll-margin-top: 5rem; }
 .award p { margin-top: 1rem; color: var(--muted); font-size: .9688rem; line-height: 1.6; }
 .award .stats { margin-top: 0; }
 .award .stats div { background: var(--surface); }
+.award-certificate { grid-area: auto / 1 / auto / -1; }
+.award-certificate figure { max-width: 40rem; margin: 1rem auto 0; }
+.award-certificate figcaption { margin-top: .5rem; font-size: .9375rem; text-align: center; }
 .toolbelt { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 2rem; padding: 0; list-style: none; }
 .toolbelt li { background: var(--bg); font-size: .875rem; }
 
