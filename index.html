@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="Explore four software projects by Victor Tserovski, with working demos, implementation decisions and testing evidence.">
   <meta name="twitter:image" content="https://victortserovski.github.io/assets/social-preview-2026-12.png">
   <meta name="twitter:image:alt" content="Victor Tserovski — A few things I’ve built">
-  <link rel="stylesheet" href="portfolio.css?v=2026-12-10b">
+  <link rel="stylesheet" href="portfolio.css?v=2026-12-12">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,7 +73,7 @@
       <div class="hero-text">
         <p class="availability"><span class="pulse" aria-hidden="true"></span><span class="availability-text">Open to full-time and contract roles<span class="availability-sep"> · </span><span class="availability-place">Sofia, Bulgaria</span></span></p>
         <h1 id="hero-title">A few things <span>I’ve built</span></h1>
-        <p class="lead">I’m Victor, a Senior Data Operations Analyst at NielsenIQ. I build desktop apps, browser extensions and websites with AI coding agents, taking responsibility for the requirements, product decisions and testing.</p>
+        <p class="lead">I’m Victor Tserovski, a Senior Data Operations Analyst at NielsenIQ. I build desktop apps, browser extensions and websites with AI coding agents. I define what they should do, guide how they’re built and test how they behave.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#work">See projects <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="mailto:victortserovski@gmail.com">Email me</a>
@@ -82,7 +82,7 @@
         <dl class="hero-facts">
           <div><dt>Featured work</dt><dd>4 software projects</dd></div>
           <div><dt>Published</dt><dd>2 websites · 1 browser extension</dd></div>
-          <div><dt>Tools</dt><dd>Claude Code · Codex · Grok Build (formerly Cursor)</dd></div>
+          <div><dt>Recognition</dt><dd><a href="#award">2nd place · NIQ Hackfest 2026</a></dd></div>
         </dl>
       </div>
       <div class="hero-photo">
@@ -94,7 +94,12 @@
       <div class="section-head">
         <p class="kicker">Selected work</p>
         <h2 id="work-title">From requirements to working software.</h2>
-        <p>Four projects for concrete-plant dispatch, checking advertised discounts, personalising stationery and presenting industrial services.</p>
+        <nav class="project-shortcuts" aria-label="Jump to a project">
+          <a href="#nova"><span aria-hidden="true">01</span> Nova Control</a>
+          <a href="#discount"><span aria-hidden="true">02</span> Fake Discount Bulgaria</a>
+          <a href="#gifts"><span aria-hidden="true">03</span> <span lang="bg">Малки Подаръчета</span></a>
+          <a href="#sima"><span aria-hidden="true">04</span> SIMA-MA</a>
+        </nav>
       </div>
 
       <article class="project" id="nova" aria-labelledby="nova-title">
@@ -104,41 +109,43 @@
             <span class="badge badge-pending">Simulator-tested · hardware validation pending</span>
           </div>
           <h3 id="nova-title">Nova Control</h3>
-          <p class="project-lead">A Windows application for ready-mix concrete dispatch, from customer orders and truckloads to batch records, invoices and reporting. Built to communicate with existing Omron PLCs—the controllers that operate the plant equipment.</p>
+          <p class="project-lead">A Windows app for managing ready-mix concrete production, from dispatch to invoicing. It’s designed to work with the plant’s existing Omron controllers (PLCs).</p>
+        </div>
+        <figure class="project-media">
+          <a class="player" href="assets/nova.mp4" data-mp4="assets/nova.mp4" aria-label="Play demo · 2:58 for Nova Control (no sound)">
+            <img src="assets/nova.webp" srcset="assets/nova-640.webp 640w, assets/nova.webp 1280w" sizes="(max-width: 980px) 90vw, 560px" width="1280" height="720" alt="Nova Control demo showing simulated material weights for each scale" loading="lazy" decoding="async">
+            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 2:58</span>
+          </a>
+          <figcaption>Simulated PLC · no sound · <a href="assets/nova.mp4" aria-label="Open video for Nova Control">Open video</a></figcaption>
+        </figure>
+        <div class="project-facts">
           <dl class="stats">
-            <div><dd>524</dd><dt>automated checks</dt></div>
-            <div><dd>19</dd><dt>built-in reports</dt></div>
-            <div><dd>~1&nbsp;MB</dd><dt>single executable</dt></div>
+            <div><dt>automated checks</dt><dd>524</dd></div>
+            <div><dt>order data combinations tested</dt><dd>3,150</dd></div>
+            <div><dt>built-in reports</dt><dd>19</dd></div>
           </dl>
-          <p class="project-point">Order state is saved across restarts, and uncertain exchanges pause for review before the queue continues.</p>
+          <p class="project-point">I designed the app to preserve orders across restarts and pause for review if the controller’s response is unclear.</p>
           <ul class="tags" aria-label="Technology">
             <li>C#</li><li>.NET Framework 4.8</li><li>WPF</li><li>SQLite</li><li>Omron FINS / Host Link</li>
           </ul>
         </div>
-        <figure class="project-media">
-          <a class="player" href="assets/nova.mp4" data-mp4="assets/nova.mp4" aria-label="Play the Nova Control demo video (2 minutes 58 seconds, no sound)">
-            <img src="assets/nova.webp" srcset="assets/nova-640.webp 640w, assets/nova.webp 1280w" sizes="(max-width: 1100px) 100vw, 640px" width="1280" height="720" alt="Nova Control demo showing simulated material weights for each scale" loading="lazy" decoding="async">
-            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 2:58</span>
-          </a>
-          <figcaption>Demo mode with a simulated PLC · no sound · <a href="assets/nova.mp4">Open video</a></figcaption>
-        </figure>
-        <details class="more">
-          <summary>Nova Control: features and testing</summary>
+        <div class="more">
+          <h4 class="more-title">From a truckload to a batch record</h4>
           <div class="more-body">
             <section>
-              <h4>Dispatch and production records</h4>
-              <p>Orders, mixer queues and stock levels sit in one dispatcher view. The application splits truckloads into batches, calculates target material weights with moisture adjustments, and records the PLC’s reported quantities. It also handles recipe records, delivery notes, invoices, reports and daily backups. The interface is in Bulgarian.</p>
+              <h5>Dispatch</h5>
+              <p>Dispatchers see orders, mixer queues and stock levels together. The app splits truckloads into batches and adjusts target weights for material moisture. It runs from a single executable of about 1 MB.</p>
             </section>
             <section>
-              <h4>PLC integration</h4>
-              <p>The communication layer implements Omron FINS and Host Link protocols for the plant’s existing PLC programs. The address map was traced from the plant’s ladder program. Before sending an order, the application checks the hopper configuration and pauses the queue if it finds a mismatch.</p>
+              <h5>Controller integration</h5>
+              <p>I mapped the controller addresses using the plant’s ladder program. The app checks the hopper configuration before sending an order and records the quantities the PLC reports.</p>
             </section>
             <section>
-              <h4>Testing and status</h4>
-              <p>A PLC simulator supports 524 automated checks over local UDP and TCP connections. Tests cover 3,150 combinations of order data, 25% packet loss, slow responses and interrupted exchanges. The planned features are implemented; bench testing with a real PLC is the next step before plant use.</p>
+              <h5>Testing before plant use</h5>
+              <p>Simulator tests cover slow responses, interrupted exchanges and 25% packet loss. Bench testing with a real PLC is still pending.</p>
             </section>
           </div>
-        </details>
+        </div>
       </article>
 
       <article class="project" id="discount" aria-labelledby="discount-title">
@@ -148,13 +155,22 @@
             <span class="badge badge-live">Published on the Chrome Web Store</span>
           </div>
           <h3 id="discount-title">Fake Discount Bulgaria</h3>
-          <p class="project-lead">Records prices as you browse 20 Bulgarian online stores, then shows how a claimed discount compares with your own price history—directly on the product page.</p>
+          <p class="project-lead">Is that discount actually a good deal? This browser extension tracks prices across 20 Bulgarian online stores and compares advertised discounts with prices you’ve previously seen.</p>
+        </div>
+        <figure class="project-media">
+          <a class="player" href="assets/discount.mp4" data-webm="assets/discount.webm" data-mp4="assets/discount.mp4" aria-label="Play demo · 0:55 for Fake Discount Bulgaria (earlier version, no sound)">
+            <img src="assets/discount.webp" srcset="assets/discount-640.webp 640w, assets/discount.webp 1024w" sizes="(max-width: 980px) 90vw, 560px" width="1024" height="576" alt="Price-history panel on an Ozone.bg product page" loading="lazy" decoding="async">
+            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 0:55</span>
+          </a>
+          <figcaption>Price history and discount signals · earlier version · no sound · <a href="assets/discount.mp4" aria-label="Open video for Fake Discount Bulgaria">Open video</a></figcaption>
+        </figure>
+        <div class="project-facts">
           <dl class="stats">
-            <div><dd>20</dd><dt>supported online stores</dt></div>
-            <div><dd>86</dd><dt>automated tests</dt></div>
-            <div><dd>Local</dd><dt>price-history storage</dt></div>
+            <div><dt>supported stores</dt><dd>20</dd></div>
+            <div><dt>automated tests</dt><dd>86</dd></div>
+            <div><dt>saved retailer pages</dt><dd>54</dd></div>
           </dl>
-          <p class="project-point">Each price signal explains its evidence. Optional targets are checked when you revisit a product.</p>
+          <p class="project-point">I designed the extension to distinguish actual selling prices from recommended retail prices. Since version 3.19, your price history stays in your browser.</p>
           <ul class="tags" aria-label="Technology">
             <li>JavaScript</li><li>Manifest V3</li><li>Shadow DOM</li><li>Custom SVG charts</li><li>Bulgarian / English</li>
           </ul>
@@ -163,30 +179,23 @@
             <a class="btn btn-small btn-ghost" href="https://github.com/victortserovski/Fake-Discount-BG" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="project-media">
-          <a class="player" href="assets/discount.webm" data-webm="assets/discount.webm" aria-label="Play the Fake Discount Bulgaria demo video (earlier version, 55 seconds, no sound)">
-            <img src="assets/discount.webp" srcset="assets/discount-640.webp 640w, assets/discount.webp 1024w" sizes="(max-width: 1100px) 100vw, 640px" width="1024" height="576" alt="Price-history panel on an Ozone.bg product page" loading="lazy" decoding="async">
-            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 0:55</span>
-          </a>
-          <figcaption>Price history and discount signals · earlier version · no sound · <a href="assets/discount.webm">Open video</a></figcaption>
-        </figure>
-        <details class="more">
-          <summary>Fake Discount Bulgaria: features and testing</summary>
+        <div class="more">
+          <h4 class="more-title">How the extension checks a discount</h4>
           <div class="more-body">
             <section>
-              <h4>Price history while you browse</h4>
-              <p>Visiting an enabled product page records one price snapshot per day. The panel shows recorded prices and a history chart; the popup lists recorded products with search, store filters and small trend charts. History can be exported and imported, and the interface follows your system’s light or dark theme.</p>
+              <h5>Price history</h5>
+              <p>The extension records one price per product on each day you visit. You can view price charts and set a target that’s checked when you return.</p>
             </section>
             <section>
-              <h4>Retailer-specific price readers</h4>
-              <p>Separate readers handle the 20 supported stores, including in-page navigation and unavailable products. They distinguish the current selling price from reference labels such as a manufacturer’s recommended price. Shadow DOM separates the panel’s styling from the retailer’s page styles.</p>
+              <h5>Discount signals</h5>
+              <p>Each signal explains why a discount might be worth a closer look. The comparison uses only prices you’ve seen and can’t prove deception.</p>
             </section>
             <section>
-              <h4>Privacy and testing</h4>
-              <p>Since version 3.19, recorded price history stays in local browser storage. The automated suite includes fixtures from 54 saved retailer pages. Price signals use only observed history and may prompt a closer look at a claimed discount; they do not prove deception.</p>
+              <h5>Testing across stores</h5>
+              <p>I test the price readers against 54 saved product pages, including sold-out products and listings with several reference prices.</p>
             </section>
           </div>
-        </details>
+        </div>
       </article>
 
       <article class="project" id="gifts" aria-labelledby="gifts-title">
@@ -196,44 +205,46 @@
             <span class="badge badge-live">Live website</span>
           </div>
           <h3 id="gifts-title"><span lang="bg">Малки Подаръчета</span></h3>
-          <p class="project-lead">A storefront for personalised invitations and party stationery. Customers choose a theme, enter names and event details, and preview their set before sending a no-obligation request to the workshop.</p>
+          <p class="project-lead">Customers can see their names and event details appear on invitations and matching party stationery as they type, then send a no-obligation request to the workshop.</p>
+        </div>
+        <figure class="project-media">
+          <a class="player" href="assets/gifts.mp4" data-webm="assets/gifts.webm" data-mp4="assets/gifts.mp4" aria-label="Play demo · 1:00 for Малки Подаръчета (no sound)">
+            <img src="assets/gifts.webp" srcset="assets/gifts-640.webp 640w, assets/gifts.webp 1280w" sizes="(max-width: 980px) 90vw, 560px" width="1280" height="720" alt="Малки Подаръчета home page with the handmade invitation banner" loading="lazy" decoding="async">
+            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 1:00</span>
+          </a>
+          <figcaption>Live previews and the request flow · no sound · <a href="assets/gifts.mp4" aria-label="Open video for Малки Подаръчета">Open video</a></figcaption>
+        </figure>
+        <div class="project-facts">
           <dl class="stats">
-            <div><dd>6</dd><dt>occasions</dt></div>
-            <div><dd>10</dd><dt>themes</dt></div>
-            <div><dd>6</dd><dt>product types</dt></div>
+            <div><dt>occasions</dt><dd>6</dd></div>
+            <div><dt>themes</dt><dd>10</dd></div>
+            <div><dt>product types</dt><dd>6</dd></div>
           </dl>
-          <p class="project-point">Redesigned the browsing and request flow while retaining the existing brand colours, typography and hand-drawn illustrations.</p>
+          <p class="project-point">I designed live previews, guest-based quantity suggestions and date checks to help customers prepare a request the workshop can fulfil.</p>
           <ul class="tags" aria-label="Technology">
             <li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Netlify</li><li>Neon Postgres</li><li>Cloudflare R2</li>
           </ul>
           <div class="links">
-            <a class="btn btn-small btn-primary" href="https://malkipodaracheta.bg/" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-small btn-primary" href="https://malkipodaracheta.bg/" aria-label="Visit website for Малки Подаръчета" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="project-media">
-          <a class="player" href="assets/gifts.mp4" data-webm="assets/gifts.webm" data-mp4="assets/gifts.mp4" aria-label="Play the Малки Подаръчета demo video (1 minute, no sound)">
-            <img src="assets/gifts.webp" srcset="assets/gifts-640.webp 640w, assets/gifts.webp 1280w" sizes="(max-width: 1100px) 100vw, 640px" width="1280" height="720" alt="Малки Подаръчета home page with the handmade invitation banner" loading="lazy" decoding="async">
-            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 1:00</span>
-          </a>
-          <figcaption>Live previews and the request flow · no sound · <a href="assets/gifts.mp4">Open video</a></figcaption>
-        </figure>
-        <details class="more">
-          <summary><span><span lang="bg">Малки Подаръчета</span>: features and testing</span></summary>
+        <div class="more">
+          <h4 class="more-title">From the first preview to workshop approval</h4>
           <div class="more-body">
             <section>
-              <h4>Live personalisation</h4>
-              <p>Names and event details update on previews of invitations, boxes, tags, place cards, thank-you cards and welcome boards. A set view brings the chosen items together. Guest counts suggest quantities, while event dates are checked against workshop lead times. Previews are illustrative; the workshop confirms the final design before production.</p>
+              <h5>Personalised sets</h5>
+              <p>The preview keeps the workshop’s colours, typography and hand-drawn illustrations. Event dates are checked against the workshop’s lead times.</p>
             </section>
             <section>
-              <h4>Requests shaped around the business</h4>
-              <p>Customers send a non-binding request for confirmation by phone. They can edit saved sets, share a request link or copy a text summary. Draft saving, coordination across browser tabs and submission guards help protect the request flow. Volume discounts apply to eligible studio products.</p>
+              <h5>Design approval</h5>
+              <p>Customers can save, edit and share a set. Previews are illustrative, and the workshop confirms the final design before production.</p>
             </section>
             <section>
-              <h4>Implementation and testing</h4>
-              <p>Next.js pre-renders 79 pages. Local integration tests cover request handling, design storage and retention, with browser checks for previews, editing and shared requests. Saved design specifications expire from the database after 90 days. Build checks scan exported pages and function bundles for private files and secrets. The site uses no analytics or advertising scripts.</p>
+              <h5>Testing and retention</h5>
+              <p>Browser tests cover previews, editing and shared requests. Saved design specifications expire from the database after 90 days.</p>
             </section>
           </div>
-        </details>
+        </div>
       </article>
 
       <article class="project" id="sima" aria-labelledby="sima-title">
@@ -243,44 +254,46 @@
             <span class="badge badge-live">Live website</span>
           </div>
           <h3 id="sima-title">SIMA-MA</h3>
-          <p class="project-lead">A Bulgarian and English website for a manufacturer of concrete batching plants and steel structures. Rebuilt from WordPress as a custom static site, with dedicated pages for eight services, a project gallery and quote requests.</p>
+          <p class="project-lead">A Bulgarian and English website for a manufacturer of concrete batching plants and steel structures. Visitors can explore eight services, browse completed projects and request a quote.</p>
+        </div>
+        <figure class="project-media">
+          <a class="player" href="assets/sima.mp4" data-webm="assets/sima.webm" data-mp4="assets/sima.mp4" aria-label="Play demo · 1:17 for SIMA-MA (no sound)">
+            <img src="assets/sima.webp" srcset="assets/sima-640.webp 640w, assets/sima.webp 1280w" sizes="(max-width: 980px) 90vw, 560px" width="1280" height="720" alt="SIMA-MA home page: concrete batching plants and industrial steelwork" loading="lazy" decoding="async">
+            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 1:17</span>
+          </a>
+          <figcaption>English and Bulgarian pages · no sound · <a href="assets/sima.mp4" aria-label="Open video for SIMA-MA">Open video</a></figcaption>
+        </figure>
+        <div class="project-facts">
           <dl class="stats">
-            <div><dd>32</dd><dt>pages, 16 in each language</dt></div>
-            <div><dd>93</dd><dt>optimised project photos</dt></div>
-            <div><dd>224</dd><dt>page and screen-size combinations tested</dt></div>
+            <div><dt>pages, 16 per language</dt><dd>32</dd></div>
+            <div><dt>optimised project photos</dt><dd>93</dd></div>
+            <div><dt>screen widths tested</dt><dd>7</dd></div>
           </dl>
-          <p class="project-point">The migration preserves old WordPress links and carries the selected service into the quote form.</p>
+          <p class="project-point">I preserved existing WordPress links during migration and made sure each quote request carries the service the visitor selected.</p>
           <ul class="tags" aria-label="Technology">
             <li>Node.js site generator</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Playwright</li><li>Netlify</li><li>Cloudflare</li>
           </ul>
           <div class="links">
-            <a class="btn btn-small btn-primary" href="https://sima-ma.com/en/" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-small btn-primary" href="https://sima-ma.com/en/" aria-label="Visit website for SIMA-MA" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="project-media">
-          <a class="player" href="assets/sima.mp4" data-webm="assets/sima.webm" data-mp4="assets/sima.mp4" aria-label="Play the SIMA-MA demo video (1 minute 17 seconds, no sound)">
-            <img src="assets/sima.webp" srcset="assets/sima-640.webp 640w, assets/sima.webp 1280w" sizes="(max-width: 1100px) 100vw, 640px" width="1280" height="720" alt="SIMA-MA home page: concrete batching plants and industrial steelwork" loading="lazy" decoding="async">
-            <span class="play"><span class="play-icon" aria-hidden="true"></span>Play demo · 1:17</span>
-          </a>
-          <figcaption>English and Bulgarian pages · no sound · <a href="assets/sima.mp4">Open video</a></figcaption>
-        </figure>
-        <details class="more">
-          <summary>SIMA-MA: features and testing</summary>
+        <div class="more">
+          <h4 class="more-title">Rebuilding the bilingual site</h4>
           <div class="more-body">
             <section>
-              <h4>Content and navigation</h4>
-              <p>Eight services have dedicated pages in both languages, presented in an industrial technical-drawing style. Visitors can filter the project gallery, inspect photos in a full-screen viewer and request a quote for a selected service. Illustrations of the workshop machines use information from their nameplates.</p>
+              <h5>Technical drawings</h5>
+              <p>I created technical drawings of eight workshop machines using specifications from each machine’s nameplate.</p>
             </section>
             <section>
-              <h4>Performance, search and privacy</h4>
-              <p>Photos are supplied in AVIF and WebP at three widths, with self-hosted fonts. Language links, structured data and redirects support the bilingual content and preserve old WordPress URLs. The site has no analytics or advertising cookies.</p>
+              <h5>Project gallery</h5>
+              <p>The static site serves AVIF and WebP photos at three widths. Visitors can filter the gallery and inspect each photo in full screen.</p>
             </section>
             <section>
-              <h4>Build and browser checks</h4>
-              <p>Build checks validate generated pages, media, metadata and the security policy; a detected failure stops the build. A separate Playwright suite checks all 32 pages at seven screen widths, from 320 to 2560 pixels, plus navigation, the gallery, language switching, forms and behaviour without JavaScript.</p>
+              <h5>Browser checks</h5>
+              <p>Playwright tests cover every page at widths from 320 to 2,560 pixels. They also check language switching, forms and how the site works without JavaScript.</p>
             </section>
           </div>
-        </details>
+        </div>
       </article>
     </section>
 
@@ -288,32 +301,32 @@
       <div class="container">
         <div class="section-head">
           <p class="kicker">Approach</p>
-          <h2 id="approach-title">AI writes the code. I direct it and own the result.</h2>
-          <p>AI coding agents write and refactor the code. I define the requirements, guide product and architecture decisions, and check the behaviour. My background in data quality and process documentation shapes how I approach that work.</p>
+          <h2 id="approach-title">How I build software with AI.</h2>
+          <p>AI coding agents write and refactor the code. I define the requirements, guide product and architecture decisions, and verify the results. My background in data quality shapes how I identify edge cases, document behaviour and test failures.</p>
         </div>
         <ol class="steps">
           <li>
             <span class="step-no" aria-hidden="true">1</span>
             <h3>Define requirements</h3>
-            <p>I turn the problem into workflows, constraints and acceptance criteria, then document the project rules for the agents.</p>
+            <p>I translate real-world workflows into requirements, constraints and acceptance criteria.</p>
           </li>
           <li>
             <span class="step-no" aria-hidden="true">2</span>
             <h3>Guide the build</h3>
-            <p>I break the work into manageable changes, review the results and resolve product and technical trade-offs.</p>
+            <p>I break the work into manageable changes and resolve product and technical trade-offs.</p>
           </li>
           <li>
             <span class="step-no" aria-hidden="true">3</span>
             <h3>Test the behaviour</h3>
-            <p>I use automated tests, saved retailer pages, PLC simulation and browser checks to examine normal use and failure cases.</p>
+            <p>I test normal use and failure scenarios through automation, simulation and browser checks.</p>
           </li>
           <li>
             <span class="step-no" aria-hidden="true">4</span>
             <h3>Review and release</h3>
-            <p>I assess findings from AI-assisted reviews, prioritise confirmed issues and re-test fixes. Websites go through staging; hardware integration needs validation before plant use.</p>
+            <p>I investigate review findings, verify fixes and validate each release in the appropriate environment.</p>
           </li>
         </ol>
-        <aside class="award" aria-labelledby="award-title">
+        <aside class="award" id="award" aria-labelledby="award-title">
           <div>
             <div class="award-head">
               <svg class="trophy" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -343,15 +356,15 @@
                 <h3 id="award-title">NIQ Hackfest 2026</h3>
               </div>
             </div>
-            <p>I built a prototype AI pricing agent for sellers at NielsenIQ’s vibe-coding hackathon. The challenge called for exploring what-if pricing scenarios and preparing quotes outside the CRM. My work involved reverse-engineering Excel workbooks containing about 40 sheets and more than 500,000 formulas, using approximately $7 in AI tokens.</p>
+            <p>I placed second as a solo participant in NielsenIQ’s 2026 Hackfest. I reverse-engineered the logic in complex Excel workbooks to build an AI pricing prototype that helps sellers explore pricing scenarios and prepare quotes outside the CRM.</p>
           </div>
           <dl class="stats">
-            <div><dd>~40</dd><dt>Excel sheets reverse-engineered</dt></div>
-            <div><dd>500k+</dd><dt>spreadsheet formulas</dt></div>
-            <div><dd>~$7</dd><dt>AI token cost</dt></div>
+            <div><dt>Excel sheets</dt><dd>~40</dd></div>
+            <div><dt>spreadsheet formulas</dt><dd>500k+</dd></div>
+            <div><dt>AI token cost</dt><dd>~$7</dd></div>
           </dl>
-          <details class="more award-certificate">
-            <summary>Silver Award certificate</summary>
+          <details class="award-certificate">
+            <summary>View the NIQ Hackfest Silver Award certificate</summary>
             <figure>
               <img src="assets/hackfest-2026-silver-award.webp" width="1000" height="747" loading="lazy" decoding="async" alt="NIQ Hackfest 2026 Silver Award presented to Victor Tserovski, signed by Mohit Kapoor, Chief Technology Officer.">
               <figcaption><a href="assets/Victor_Tserovski_Hackfest_2026_Silver_Award.pdf">Open original certificate (PDF)</a></figcaption>
@@ -359,7 +372,7 @@
           </details>
         </aside>
         <ul class="toolbelt" aria-label="Tools and practices">
-          <li>Claude Code</li><li>Codex</li><li>Grok Build (formerly Cursor)</li><li>Requirements &amp; agent instructions</li><li>AI-assisted code review</li><li>Test automation</li><li>Git &amp; staged releases</li>
+          <li>Claude Code</li><li>Codex</li><li>Grok Build</li><li>Requirements &amp; agent instructions</li><li>AI-assisted code review</li><li>Test automation</li><li>Git &amp; staged releases</li>
         </ul>
       </div>
     </section>
@@ -369,14 +382,27 @@
         <div>
           <p class="kicker">Contact</p>
           <h2 id="contact-title">Let’s talk.</h2>
-          <p class="contact-intro">Open to full-time and contract roles in AI-assisted software development, prototyping and testing.</p>
-          <a class="contact-email" href="mailto:victortserovski@gmail.com">victortserovski@gmail.com <span aria-hidden="true">↗</span></a>
+          <p class="contact-intro">I’m open to full-time and contract opportunities in AI-assisted software development, prototyping and testing. If you have a project or role in mind, I’d be happy to hear from you.</p>
+          <div class="email-row">
+            <a class="contact-email" href="mailto:victortserovski@gmail.com">victortserovski@gmail.com</a>
+            <button type="button" class="copy-email" hidden aria-label="Copy email address" title="Copy email address">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g class="copy-icon">
+                  <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+                  <path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/>
+                </g>
+                <path class="check-icon" d="m4 12 5 5L20 6"/>
+              </svg>
+            </button>
+            <span class="copy-status" role="status" aria-atomic="true"></span>
+          </div>
         </div>
         <ul class="contact-list">
           <li><span>Phone</span><a href="tel:+359878235718">+359 87 823 5718</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/victortserovski/" target="_blank" rel="noopener noreferrer">in/victortserovski <span aria-hidden="true">↗</span></a></li>
+          <li><span>GitHub</span><a href="https://github.com/victortserovski" target="_blank" rel="noopener noreferrer">victortserovski <span aria-hidden="true">↗</span></a></li>
           <li><span>CV</span><a href="assets/Victor_Tserovski_CV.pdf" download="Victor_Tserovski_CV.pdf">Download CV (PDF) <span aria-hidden="true">↓</span></a></li>
-          <li><span>Location</span><p>Sofia, Bulgaria · on-site or hybrid in Sofia, or remote · no relocation</p></li>
+          <li><span>Location</span><p>Sofia, Bulgaria · On-site, hybrid or remote · No relocation</p></li>
         </ul>
       </div>
     </section>
@@ -388,27 +414,98 @@
   </footer>
 
   <script>
-    // Swap a poster link for the real video only when someone presses play, so no video data loads up front.
-    document.querySelectorAll('.player').forEach(function (link) {
-      link.addEventListener('click', function (event) {
+    // At the end of a tall viewport, Contact may never reach the header.
+    const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+    const sections = navLinks.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('.site-header');
+    let activeLink;
+    function updateNavigation() {
+      const marker = header.offsetHeight + Math.max(24, window.innerHeight * 0.15);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      let next;
+      sections.forEach((section, index) => {
+        if (atEnd || section.getBoundingClientRect().top <= marker) next = navLinks[index];
+      });
+      if (next === activeLink) return;
+      if (activeLink) activeLink.removeAttribute('aria-current');
+      if (next) next.setAttribute('aria-current', 'location');
+      activeLink = next;
+    }
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    window.addEventListener('pageshow', updateNavigation);
+    document.querySelector('.award-certificate').addEventListener('toggle', updateNavigation);
+    updateNavigation();
+
+    // The address stays selectable and the mail link works even without clipboard access.
+    const copy = document.querySelector('.copy-email');
+    const statusText = document.querySelector('.copy-status');
+    const email = document.querySelector('.contact-email');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      copy.hidden = false;
+      let reset;
+      copy.addEventListener('click', async () => {
+        clearTimeout(reset);
+        copy.classList.remove('copied');
+        statusText.textContent = '';
+        try {
+          await navigator.clipboard.writeText(email.textContent);
+          copy.classList.add('copied');
+          statusText.textContent = 'Copied';
+        } catch {
+          statusText.textContent = 'Copy the address manually.';
+        }
+        reset = setTimeout(() => {
+          copy.classList.remove('copied');
+          statusText.textContent = '';
+        }, copy.classList.contains('copied') ? 1500 : 5000);
+      });
+    }
+
+    // Load only on request. The play event also handles resuming a previously paused demo.
+    document.querySelectorAll('.player').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        var video = document.createElement('video');
+        const video = document.createElement('video');
         video.controls = true;
         video.playsInline = true;
         video.poster = link.querySelector('img').currentSrc;
-        video.setAttribute('aria-label', link.getAttribute('aria-label').replace(/^Play the /, ''));
-        [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (format) {
-          var src = link.getAttribute('data-' + format[0]);
+        video.setAttribute('aria-label', link.getAttribute('aria-label').replace(/^Play demo/, 'Demo'));
+        const message = document.createElement('p');
+        message.className = 'video-status';
+        message.setAttribute('role', 'status');
+        function playbackError() {
+          message.textContent = 'This demo couldn’t play here. Try the Open video link above.';
+        }
+        video.addEventListener('error', playbackError);
+        video.addEventListener('play', () => {
+          if (video.paused) return;
+          document.querySelectorAll('.project-media video').forEach(other => {
+            if (other !== video) other.pause();
+          });
+        });
+        video.addEventListener('playing', () => { message.textContent = ''; });
+        ['webm', 'mp4'].forEach(format => {
+          const src = link.dataset[format];
           if (!src) return;
-          var source = document.createElement('source');
+          const source = document.createElement('source');
           source.src = src;
-          source.type = format[1];
+          source.type = 'video/' + format;
           video.appendChild(source);
         });
+        // With <source> fallbacks a failed load can fire errors only on the sources.
+        video.lastElementChild.addEventListener('error', playbackError);
+        link.closest('figure').querySelector('figcaption').appendChild(message);
         link.replaceWith(video);
-        video.focus();
-        var playing = video.play();
-        if (playing && playing.catch) playing.catch(function () {});
+        video.focus({ preventScroll: true });
+        video.play().catch(error => {
+          if (error.name === 'NotAllowedError') {
+            message.textContent = 'Press Play in the video controls to start this demo.';
+          } else if (error.name !== 'AbortError') {
+            playbackError();
+          }
+        });
       });
     });
   </script>
